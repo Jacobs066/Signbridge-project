@@ -1,0 +1,11 @@
+{
+  "_readme": "Phrase bank -- multi-word expressions with their own natural sign, not a stitch of individual word clips. Checked before word-by-word fallback. See SIGNBRIDGE_CONTEXT.md #3.",
+  "entries": [
+    { "id": "phrase_thankyou", "type": "phrase", "gloss": "THANK-YOU", "english_variants": ["thank you", "thanks", "thank you very much", "thanks a lot"], "filepath": "signs/phrases/thankyou.mp4", "duration_ms": 900, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
+    { "id": "phrase_howareyou", "type": "phrase", "gloss": "HOW-ARE-YOU", "english_variants": ["how are you", "how are you doing", "hows it going"], "filepath": "signs/phrases/howareyou.mp4", "duration_ms": 1000, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
+    { "id": "phrase_goodmorning", "type": "phrase", "gloss": "GOOD-MORNING", "english_variants": ["good morning"], "filepath": "signs/phrases/goodmorning.mp4", "duration_ms": 800, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
+    { "id": "phrase_nicetomeetyou", "type": "phrase", "gloss": "NICE-MEET-YOU", "english_variants": ["nice to meet you", "pleased to meet you"], "filepath": "signs/phrases/nicetomeetyou.mp4", "duration_ms": 1100, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
+    { "id": "phrase_excuseme", "type": "phrase", "gloss": "EXCUSE-ME", "english_variants": ["excuse me", "pardon me"], "filepath": "signs/phrases/excuseme.mp4", "duration_ms": 700, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
+    { "id": "phrase_seeyoulater", "type": "phrase", "gloss": "SEE-YOU-LATER", "english_variants": ["see you later", "see you soon", "goodbye"], "filepath": "signs/phrases/seeyoulater.mp4", "duration_ms": 900, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" }
+  ]
+}

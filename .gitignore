@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+
+# Real recorded clips are large binaries -- keep folder structure via .gitkeep,
+# but don't track the video files themselves.
+public/signs/**/*.mp4
