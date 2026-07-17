@@ -11,12 +11,13 @@ let layerSeq = 0
  * Only the active (topmost) layer drives playback/onEnded -- the outgoing
  * layer underneath is purely a fading-out visual.
  */
-function ClipLayer({ clip, active, isPlaying, onEnded, speed }) {
+function ClipLayer({ clip, active, isPlaying, onEnded, speed, onPlay }) {
   const [mounted, setMounted] = useState(false)
   const videoRef = useRef(null)
   const timerRef = useRef(null)
   const remainingRef = useRef(clip.duration_ms ?? 1000)
   const startedAtRef = useRef(null)
+  const playFiredRef = useRef(false)
   const isVideo = clip.status === 'recorded'
   const fadeMs = getCrossfadeMs(clip.type)
 
@@ -40,8 +41,15 @@ function ClipLayer({ clip, active, isPlaying, onEnded, speed }) {
     if (!isVideo || !active) return
     const video = videoRef.current
     if (!video) return
-    if (isPlaying) video.play().catch(() => {})
-    else video.pause()
+    if (isPlaying) {
+      video.play().catch(() => {})
+      if (!playFiredRef.current && onPlay) {
+        playFiredRef.current = true
+        onPlay(clip)
+      }
+    } else {
+      video.pause()
+    }
   }, [isPlaying, isVideo, active])
 
   useEffect(() => {
@@ -55,6 +63,10 @@ function ClipLayer({ clip, active, isPlaying, onEnded, speed }) {
     if (isVideo || !active) return
     if (isPlaying) {
       startedAtRef.current = Date.now()
+      if (!playFiredRef.current && onPlay) {
+        playFiredRef.current = true
+        onPlay(clip)
+      }
       timerRef.current = setTimeout(onEnded, remainingRef.current / speed)
     }
     return () => {
@@ -81,9 +93,9 @@ function ClipLayer({ clip, active, isPlaying, onEnded, speed }) {
           playsInline
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-slate-900">
-          <span className="text-4xl font-bold text-blue-300 tracking-wide">{clip.gloss}</span>
-          <span className="text-xs uppercase tracking-widest text-slate-500">
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-surface">
+          <span className="text-4xl font-semibold text-accent tracking-wide">{clip.gloss}</span>
+          <span className="text-xs uppercase tracking-widest text-secondary font-mono">
             Placeholder · not yet recorded
           </span>
         </div>
@@ -92,7 +104,7 @@ function ClipLayer({ clip, active, isPlaying, onEnded, speed }) {
   )
 }
 
-export default function SignPlayer({ currentClip, nextClip, isPlaying, onEnded, speed = 1 }) {
+export default function SignPlayer({ currentClip, nextClip, isPlaying, onEnded, speed = 1, onClipEvent }) {
   const [current, setCurrent] = useState(null)
   const [previous, setPrevious] = useState(null)
   const removeTimerRef = useRef(null)
@@ -109,6 +121,8 @@ export default function SignPlayer({ currentClip, nextClip, isPlaying, onEnded, 
     const fadeMs = getCrossfadeMs(currentClip?.type)
     removeTimerRef.current = setTimeout(() => setPrevious(null), fadeMs)
 
+    // Notify parent that a new clip was promoted/current
+    if (currentClip && onClipEvent) onClipEvent({ event: 'current', clip: currentClip })
     // Only currentClip should retrigger this -- current/previous are set by this effect itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentClip])
@@ -116,6 +130,12 @@ export default function SignPlayer({ currentClip, nextClip, isPlaying, onEnded, 
   useEffect(() => {
     if (nextClip?.status === 'recorded' && preloadRef.current) {
       preloadRef.current.src = nextClip.src
+      const el = preloadRef.current
+      const onLoaded = () => {
+        if (onClipEvent) onClipEvent({ event: 'preloaded', clip: nextClip })
+        el.removeEventListener('loadeddata', onLoaded)
+      }
+      el.addEventListener('loadeddata', onLoaded)
       preloadRef.current.load()
     }
   }, [nextClip])
@@ -123,7 +143,7 @@ export default function SignPlayer({ currentClip, nextClip, isPlaying, onEnded, 
   const showEmptyState = !current && !previous
 
   return (
-    <div className="relative w-full aspect-video bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center">
+    <div className="relative w-full aspect-video bg-surface rounded-card overflow-hidden flex items-center justify-center shadow-xl shadow-black/5 dark:shadow-none dark:ring-1 dark:ring-hairline" role="region" aria-label="Sign player">
       {previous && (
         <ClipLayer
           key={previous.key}
@@ -140,7 +160,11 @@ export default function SignPlayer({ currentClip, nextClip, isPlaying, onEnded, 
           clip={current.clip}
           active
           isPlaying={isPlaying}
-          onEnded={onEnded}
+          onEnded={() => {
+            if (onClipEvent) onClipEvent({ event: 'ended', clip: current.clip })
+            if (onEnded) onEnded()
+          }}
+          onPlay={() => { if (onClipEvent) onClipEvent({ event: 'started', clip: current.clip }) }}
           speed={speed}
         />
       )}
@@ -150,7 +174,7 @@ export default function SignPlayer({ currentClip, nextClip, isPlaying, onEnded, 
       )}
 
       {showEmptyState && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500 gap-3">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-secondary gap-3">
           <svg className="w-16 h-16 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1}
               d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />

@@ -1,20 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  // `dark:` variants track our own data-theme attribute (set by useTheme),
+  // not the OS `prefers-color-scheme` media query.
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        brand: {
-          50:  '#eff6ff',
-          100: '#dbeafe',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          900: '#1e3a8a',
-        },
+        // rgb(var(...) / <alpha-value>) format so opacity modifiers
+        // (bg-accent/15, etc.) work against our CSS-variable-backed tokens.
+        bg: 'rgb(var(--sb-bg) / <alpha-value>)',
+        surface: 'rgb(var(--sb-surface) / <alpha-value>)',
+        hairline: 'rgb(var(--sb-hairline) / <alpha-value>)',
+        primary: 'rgb(var(--sb-text-primary) / <alpha-value>)',
+        secondary: 'rgb(var(--sb-text-secondary) / <alpha-value>)',
+        accent: 'rgb(var(--sb-accent) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', 'Manrope', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      borderRadius: {
+        card: '18px',
       },
     },
   },

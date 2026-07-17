@@ -39,15 +39,15 @@ export default function WordHighlight({ queue, currentIndex, isDone }) {
           <span
             key={idx}
             className={`
-              text-lg font-medium transition-all duration-150 px-1 rounded
-              ${status === 'active'  ? 'bg-blue-500/20 text-blue-300 scale-105' : ''}
-              ${status === 'done'    ? 'text-slate-500' : ''}
-              ${status === 'pending' ? 'text-slate-200' : ''}
+              font-mono text-xs uppercase tracking-widest transition-all duration-150 px-1.5 py-1 rounded-md
+              ${status === 'active'  ? 'bg-accent/15 text-accent scale-105' : ''}
+              ${status === 'done'    ? 'text-secondary/60' : ''}
+              ${status === 'pending' ? 'text-secondary' : ''}
             `}
           >
             {item.label}
             {item.type === 'spell' && (
-              <span className="text-xs text-blue-400 ml-0.5 align-super">abc</span>
+              <span className="text-accent ml-0.5 align-super">abc</span>
             )}
           </span>
         )
