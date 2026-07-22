@@ -4,68 +4,30 @@ import { getCrossfadeMs } from '../utils/timing'
 let layerSeq = 0
 
 /**
- * Renders one clip: a real <video> when recorded, or a text card showing
- * the gloss when the sign is still `status: "pending"`. Placeholder cards
- * self-advance via a duration_ms timer so the queue plays through even
- * before any clip is recorded (SIGNBRIDGE_PRD.md Phase 3 exit criterion).
- * Only the active (topmost) layer drives playback/onEnded -- the outgoing
- * layer underneath is purely a fading-out visual.
+ * Placeholder-only card (SIGNBRIDGE_PRD.md Phase 3 exit criterion: the
+ * queue plays through via a duration_ms timer before any clip is
+ * recorded). Recorded clips never use this -- see the two persistent
+ * <video> elements in SignPlayer below.
  */
-function ClipLayer({ clip, active, isPlaying, onEnded, speed, onPlay }) {
+function PlaceholderCard({ clip, isPlaying, onEnded, speed, onStarted }) {
   const [mounted, setMounted] = useState(false)
-  const videoRef = useRef(null)
-  const timerRef = useRef(null)
   const remainingRef = useRef(clip.duration_ms ?? 1000)
   const startedAtRef = useRef(null)
-  const playFiredRef = useRef(false)
-  const isVideo = clip.status === 'recorded'
+  const timerRef = useRef(null)
+  const startedFiredRef = useRef(false)
   const fadeMs = getCrossfadeMs(clip.type)
 
-  // Trigger the opacity transition on next paint after mount.
   useEffect(() => {
     const id = requestAnimationFrame(() => setMounted(true))
     return () => cancelAnimationFrame(id)
   }, [])
 
   useEffect(() => {
-    if (!isVideo || !active) return
-    const video = videoRef.current
-    if (!video) return
-    video.src = clip.src
-    video.playbackRate = speed
-    video.load()
-    if (isPlaying) video.play().catch(() => {})
-  }, [clip.id, isVideo, active])
-
-  useEffect(() => {
-    if (!isVideo || !active) return
-    const video = videoRef.current
-    if (!video) return
-    if (isPlaying) {
-      video.play().catch(() => {})
-      if (!playFiredRef.current && onPlay) {
-        playFiredRef.current = true
-        onPlay(clip)
-      }
-    } else {
-      video.pause()
-    }
-  }, [isPlaying, isVideo, active])
-
-  useEffect(() => {
-    if (!isVideo || !active) return
-    if (videoRef.current) videoRef.current.playbackRate = speed
-  }, [speed, isVideo, active])
-
-  // Placeholder timer: tracks remaining time across pause/resume so
-  // toggling play/pause doesn't reset or skip the "clip".
-  useEffect(() => {
-    if (isVideo || !active) return
     if (isPlaying) {
       startedAtRef.current = Date.now()
-      if (!playFiredRef.current && onPlay) {
-        playFiredRef.current = true
-        onPlay(clip)
+      if (!startedFiredRef.current) {
+        startedFiredRef.current = true
+        onStarted?.(clip)
       }
       timerRef.current = setTimeout(onEnded, remainingRef.current / speed)
     }
@@ -78,99 +40,176 @@ function ClipLayer({ clip, active, isPlaying, onEnded, speed, onPlay }) {
         }
       }
     }
-  }, [isPlaying, isVideo, active, speed])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPlaying, speed])
 
   return (
     <div
       className="absolute inset-0 flex items-center justify-center transition-opacity ease-linear"
       style={{ opacity: mounted ? 1 : 0, transitionDuration: `${fadeMs}ms` }}
     >
-      {isVideo ? (
-        <video
-          ref={videoRef}
-          className="w-full h-full object-contain"
-          onEnded={active ? onEnded : undefined}
-          playsInline
-        />
-      ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-surface">
-          <span className="text-4xl font-semibold text-accent tracking-wide">{clip.gloss}</span>
-          <span className="text-xs uppercase tracking-widest text-secondary font-mono">
-            Placeholder · not yet recorded
-          </span>
-        </div>
-      )}
+      <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-surface">
+        <span className="text-4xl font-semibold text-accent tracking-wide">{clip.gloss}</span>
+        <span className="text-xs uppercase tracking-widest text-secondary font-mono">
+          Placeholder · not yet recorded
+        </span>
+      </div>
     </div>
   )
 }
 
+/**
+ * Two persistent <video> elements ping-pong between "active" (playing, on
+ * top) and "standby" (silently loading the upcoming clip). Advancing to
+ * the next clip is just flipping which element is active -- no new
+ * element is created and no fresh fetch/decode happens on the critical
+ * path, which is what actually removes the stall between clips. The
+ * previous approach recreated a fresh <video> per clip and preloaded into
+ * a third, disconnected hidden element, so the preload never benefited
+ * the element that actually played -- every clip transition re-fetched
+ * and re-decoded from scratch.
+ */
 export default function SignPlayer({ currentClip, nextClip, isPlaying, onEnded, speed = 1, onClipEvent }) {
-  const [current, setCurrent] = useState(null)
-  const [previous, setPrevious] = useState(null)
-  const removeTimerRef = useRef(null)
-  const preloadRef = useRef(null)
+  const videoRefs = [useRef(null), useRef(null)]
+  const [activeSlot, setActiveSlot] = useState(0)
+  const loadedId = useRef([null, null])
+  const startedForRef = useRef(null)
 
-  // Demote the outgoing clip to `previous` (kept mounted underneath while
-  // it fades) and promote the new one to `current`.
+  const isCurrentVideo = currentClip?.status === 'recorded'
+
+  // Advance the active slot to currentClip, and preload nextClip into
+  // whichever slot ends up on standby -- all resolved atomically in one
+  // updater so a same-commit nextClip change can't race the swap and
+  // clobber the slot that's about to play (see PR discussion: separate
+  // effects reading stale `activeSlot` mid-commit caused exactly that).
   useEffect(() => {
-    if (removeTimerRef.current) clearTimeout(removeTimerRef.current)
+    setActiveSlot(prevActive => {
+      let active = prevActive
 
-    setPrevious(current)
-    setCurrent(currentClip ? { key: `${currentClip.id}-${layerSeq++}`, clip: currentClip } : null)
-
-    const fadeMs = getCrossfadeMs(currentClip?.type)
-    removeTimerRef.current = setTimeout(() => setPrevious(null), fadeMs)
-
-    // Notify parent that a new clip was promoted/current
-    if (currentClip && onClipEvent) onClipEvent({ event: 'current', clip: currentClip })
-    // Only currentClip should retrigger this -- current/previous are set by this effect itself.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentClip])
-
-  useEffect(() => {
-    if (nextClip?.status === 'recorded' && preloadRef.current) {
-      preloadRef.current.src = nextClip.src
-      const el = preloadRef.current
-      const onLoaded = () => {
-        if (onClipEvent) onClipEvent({ event: 'preloaded', clip: nextClip })
-        el.removeEventListener('loadeddata', onLoaded)
+      if (isCurrentVideo) {
+        const standby = 1 - prevActive
+        if (loadedId.current[standby] === currentClip.id) {
+          loadedId.current[prevActive] = null
+          active = standby
+        } else {
+          const el = videoRefs[standby].current
+          if (el) {
+            el.src = currentClip.src
+            el.muted = false
+            el.playbackRate = speed
+            el.load()
+            loadedId.current[standby] = currentClip.id
+          }
+          active = standby
+        }
+        if (onClipEvent) onClipEvent({ event: 'current', clip: currentClip })
       }
-      el.addEventListener('loadeddata', onLoaded)
-      preloadRef.current.load()
-    }
-  }, [nextClip])
 
-  const showEmptyState = !current && !previous
+      if (nextClip?.status === 'recorded') {
+        const newStandby = 1 - active
+        if (loadedId.current[newStandby] !== nextClip.id) {
+          const el = videoRefs[newStandby].current
+          if (el) {
+            el.src = nextClip.src
+            el.muted = true
+            const onLoaded = () => {
+              if (onClipEvent) onClipEvent({ event: 'preloaded', clip: nextClip })
+              el.removeEventListener('loadeddata', onLoaded)
+            }
+            el.addEventListener('loadeddata', onLoaded)
+            el.load()
+            loadedId.current[newStandby] = nextClip.id
+          }
+        }
+      }
+
+      return active
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentClip?.id, nextClip?.id, isCurrentVideo])
+
+  // Drive play/pause/speed on whichever slot is active.
+  useEffect(() => {
+    if (!isCurrentVideo) return
+    const el = videoRefs[activeSlot].current
+    if (!el) return
+    el.playbackRate = speed
+    el.muted = false
+    if (isPlaying) {
+      el.play().catch(() => {})
+      if (startedForRef.current !== currentClip.id) {
+        startedForRef.current = currentClip.id
+        if (onClipEvent) onClipEvent({ event: 'started', clip: currentClip })
+      }
+    } else {
+      el.pause()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeSlot, isPlaying, speed, isCurrentVideo, currentClip?.id])
+
+  const handleVideoEnded = () => {
+    if (onClipEvent) onClipEvent({ event: 'ended', clip: currentClip })
+    if (onEnded) onEnded()
+  }
+
+  // Placeholder track: mirrors the old remount-per-clip crossfade, scoped
+  // to pending clips only -- there's no loading latency to hide there, so
+  // the simple approach is fine.
+  const [phCurrent, setPhCurrent] = useState(null)
+  const [phPrevious, setPhPrevious] = useState(null)
+  const phRemoveTimerRef = useRef(null)
+
+  useEffect(() => {
+    if (isCurrentVideo || !currentClip) {
+      if (phRemoveTimerRef.current) clearTimeout(phRemoveTimerRef.current)
+      setPhPrevious(null)
+      setPhCurrent(null)
+      return
+    }
+    if (phRemoveTimerRef.current) clearTimeout(phRemoveTimerRef.current)
+    setPhPrevious(phCurrent)
+    setPhCurrent({ key: `${currentClip.id}-${layerSeq++}`, clip: currentClip })
+    const fadeMs = getCrossfadeMs(currentClip.type)
+    phRemoveTimerRef.current = setTimeout(() => setPhPrevious(null), fadeMs)
+    if (onClipEvent) onClipEvent({ event: 'current', clip: currentClip })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentClip?.id, isCurrentVideo])
+
+  const fadeMs = getCrossfadeMs(currentClip?.type)
+  const showEmptyState = !currentClip
 
   return (
     <div className="relative w-full aspect-video bg-surface rounded-card overflow-hidden flex items-center justify-center shadow-xl shadow-black/5 dark:shadow-none dark:ring-1 dark:ring-hairline" role="region" aria-label="Sign player">
-      {previous && (
-        <ClipLayer
-          key={previous.key}
-          clip={previous.clip}
-          active={false}
-          isPlaying={false}
-          onEnded={() => {}}
-          speed={speed}
-        />
+      <video
+        ref={videoRefs[0]}
+        className="absolute inset-0 w-full h-full object-contain transition-opacity ease-linear"
+        style={{ opacity: isCurrentVideo && activeSlot === 0 ? 1 : 0, transitionDuration: `${fadeMs}ms` }}
+        onEnded={activeSlot === 0 ? handleVideoEnded : undefined}
+        playsInline
+      />
+      <video
+        ref={videoRefs[1]}
+        className="absolute inset-0 w-full h-full object-contain transition-opacity ease-linear"
+        style={{ opacity: isCurrentVideo && activeSlot === 1 ? 1 : 0, transitionDuration: `${fadeMs}ms` }}
+        onEnded={activeSlot === 1 ? handleVideoEnded : undefined}
+        playsInline
+      />
+
+      {phPrevious && (
+        <PlaceholderCard key={phPrevious.key} clip={phPrevious.clip} isPlaying={false} onEnded={() => {}} speed={speed} />
       )}
-      {current && (
-        <ClipLayer
-          key={current.key}
-          clip={current.clip}
-          active
+      {phCurrent && !isCurrentVideo && (
+        <PlaceholderCard
+          key={phCurrent.key}
+          clip={phCurrent.clip}
           isPlaying={isPlaying}
+          speed={speed}
+          onStarted={() => { if (onClipEvent) onClipEvent({ event: 'started', clip: phCurrent.clip }) }}
           onEnded={() => {
-            if (onClipEvent) onClipEvent({ event: 'ended', clip: current.clip })
+            if (onClipEvent) onClipEvent({ event: 'ended', clip: phCurrent.clip })
             if (onEnded) onEnded()
           }}
-          onPlay={() => { if (onClipEvent) onClipEvent({ event: 'started', clip: current.clip }) }}
-          speed={speed}
         />
-      )}
-
-      {nextClip?.status === 'recorded' && (
-        <video ref={preloadRef} preload="auto" className="hidden" muted />
       )}
 
       {showEmptyState && (

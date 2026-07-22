@@ -72,6 +72,37 @@ npm run generate:banks
 regenerates them from `scripts/generate-letter-number-banks.js`. `words.json`,
 `phrases.json`, and `sentences.json` are hand-curated — edit them directly.
 
+## Bootstrapping with WLASL (optional)
+
+Before any self-recording happens, you can populate the word bank with real video from
+the [WLASL-processed dataset](https://www.kaggle.com/datasets/risangbaskoro/wlasl-processed)
+(Kaggle) so the app plays actual clips instead of gloss placeholders:
+
+1. Download and extract the dataset locally (Kaggle account required). You should end up
+   with a folder containing `WLASL_v0.3.json` and a `videos/` subfolder of `.mp4` files.
+2. Run:
+   ```bash
+   npm run ingest:wlasl -- --dataset /path/to/wlasl-processed
+   ```
+   This matches existing `words.json` entries to WLASL glosses by `english_variants`,
+   copies the first available clip for each into `public/signs/words/`, and flips
+   `status` to `"recorded"`.
+3. Add `--expand` (optionally with `--limit N`) to also pull in WLASL glosses that aren't
+   already in the word bank, appending new entries instead of only filling existing ones.
+
+**This is a bootstrap, not the end state.** WLASL clips come from many different signers
+with inconsistent framing/background/lighting and no shared neutral start/end pose — the
+exact problem `SIGNBRIDGE_CONTEXT.md` #2 documents self-recording as the fix for. Every
+WLASL-sourced entry is tagged `notes: "WLASL placeholder -- pending re-record..."` and gets
+`neutral_start`/`neutral_end` set to `false`, so they're easy to find and swap out later —
+follow the "Adding a recorded clip" steps below to replace them one at a time with
+self-recorded footage, same as any other pending entry.
+
+WLASL is licensed under C-UDA (academic/non-commercial use only) — fine for development
+and demos, not for a commercial deployment. Also note that mixing WLASL and self-recorded
+clips within the same played-back sentence will look visually inconsistent (different
+signers, no matching neutral pose) until enough of the bank has been replaced.
+
 ## Adding a recorded clip
 
 1. Record the sign per the standards in `SIGNBRIDGE_CONTEXT.md` #2.

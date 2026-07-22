@@ -1,27 +1,1840 @@
 {
   "_readme": "Word bank. Hand-curated -- see SIGNBRIDGE_CONTEXT.md #3 for schema. Add entries here as new signs are recorded; flip status to 'recorded' once the clip exists and neutral_start/neutral_end are verified.",
   "entries": [
-    { "id": "word_hello", "type": "word", "gloss": "HELLO", "english_variants": ["hello", "hi"], "filepath": "signs/words/hello.mp4", "duration_ms": 700, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_you", "type": "word", "gloss": "YOU", "english_variants": ["you"], "filepath": "signs/words/you.mp4", "duration_ms": 500, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_please", "type": "word", "gloss": "PLEASE", "english_variants": ["please"], "filepath": "signs/words/please.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_sorry", "type": "word", "gloss": "SORRY", "english_variants": ["sorry", "apologize", "apologise"], "filepath": "signs/words/sorry.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_help", "type": "word", "gloss": "HELP", "english_variants": ["help"], "filepath": "signs/words/help.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_yes", "type": "word", "gloss": "YES", "english_variants": ["yes"], "filepath": "signs/words/yes.mp4", "duration_ms": 500, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_no", "type": "word", "gloss": "NO", "english_variants": ["no"], "filepath": "signs/words/no.mp4", "duration_ms": 500, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_good", "type": "word", "gloss": "GOOD", "english_variants": ["good"], "filepath": "signs/words/good.mp4", "duration_ms": 500, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_bad", "type": "word", "gloss": "BAD", "english_variants": ["bad"], "filepath": "signs/words/bad.mp4", "duration_ms": 500, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_happy", "type": "word", "gloss": "HAPPY", "english_variants": ["happy"], "filepath": "signs/words/happy.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_sad", "type": "word", "gloss": "SAD", "english_variants": ["sad"], "filepath": "signs/words/sad.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_love", "type": "word", "gloss": "LOVE", "english_variants": ["love"], "filepath": "signs/words/love.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_family", "type": "word", "gloss": "FAMILY", "english_variants": ["family"], "filepath": "signs/words/family.mp4", "duration_ms": 700, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_friend", "type": "word", "gloss": "FRIEND", "english_variants": ["friend"], "filepath": "signs/words/friend.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_water", "type": "word", "gloss": "WATER", "english_variants": ["water"], "filepath": "signs/words/water.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_food", "type": "word", "gloss": "FOOD", "english_variants": ["food"], "filepath": "signs/words/food.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_home", "type": "word", "gloss": "HOME", "english_variants": ["home"], "filepath": "signs/words/home.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_school", "type": "word", "gloss": "SCHOOL", "english_variants": ["school"], "filepath": "signs/words/school.mp4", "duration_ms": 700, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_work", "type": "word", "gloss": "WORK", "english_variants": ["work"], "filepath": "signs/words/work.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_my", "type": "word", "gloss": "MY", "english_variants": ["my", "mine"], "filepath": "signs/words/my.mp4", "duration_ms": 500, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_name", "type": "word", "gloss": "NAME", "english_variants": ["name"], "filepath": "signs/words/name.mp4", "duration_ms": 600, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" },
-    { "id": "word_i", "type": "word", "gloss": "I", "english_variants": ["i", "me"], "filepath": "signs/words/i.mp4", "duration_ms": 400, "neutral_start": true, "neutral_end": true, "status": "pending", "verified_by": "", "notes": "" }
+    {
+      "id": "word_hello",
+      "type": "word",
+      "gloss": "HELLO",
+      "english_variants": [
+        "hello",
+        "hi"
+      ],
+      "filepath": "signs/words/hello.mp4",
+      "duration_ms": 700,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_you",
+      "type": "word",
+      "gloss": "YOU",
+      "english_variants": [
+        "you"
+      ],
+      "filepath": "signs/words/you.mp4",
+      "duration_ms": 500,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_please",
+      "type": "word",
+      "gloss": "PLEASE",
+      "english_variants": [
+        "please"
+      ],
+      "filepath": "signs/words/please.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_sorry",
+      "type": "word",
+      "gloss": "SORRY",
+      "english_variants": [
+        "sorry",
+        "apologize",
+        "apologise"
+      ],
+      "filepath": "signs/words/sorry.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_help",
+      "type": "word",
+      "gloss": "HELP",
+      "english_variants": [
+        "help"
+      ],
+      "filepath": "signs/words/help.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_yes",
+      "type": "word",
+      "gloss": "YES",
+      "english_variants": [
+        "yes"
+      ],
+      "filepath": "signs/words/yes.mp4",
+      "duration_ms": 500,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_no",
+      "type": "word",
+      "gloss": "NO",
+      "english_variants": [
+        "no"
+      ],
+      "filepath": "signs/words/no.mp4",
+      "duration_ms": 500,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_good",
+      "type": "word",
+      "gloss": "GOOD",
+      "english_variants": [
+        "good"
+      ],
+      "filepath": "signs/words/good.mp4",
+      "duration_ms": 500,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_bad",
+      "type": "word",
+      "gloss": "BAD",
+      "english_variants": [
+        "bad"
+      ],
+      "filepath": "signs/words/bad.mp4",
+      "duration_ms": 500,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_happy",
+      "type": "word",
+      "gloss": "HAPPY",
+      "english_variants": [
+        "happy"
+      ],
+      "filepath": "signs/words/happy.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_sad",
+      "type": "word",
+      "gloss": "SAD",
+      "english_variants": [
+        "sad"
+      ],
+      "filepath": "signs/words/sad.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_love",
+      "type": "word",
+      "gloss": "LOVE",
+      "english_variants": [
+        "love"
+      ],
+      "filepath": "signs/words/love.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_family",
+      "type": "word",
+      "gloss": "FAMILY",
+      "english_variants": [
+        "family"
+      ],
+      "filepath": "signs/words/family.mp4",
+      "duration_ms": 700,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_friend",
+      "type": "word",
+      "gloss": "FRIEND",
+      "english_variants": [
+        "friend"
+      ],
+      "filepath": "signs/words/friend.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_water",
+      "type": "word",
+      "gloss": "WATER",
+      "english_variants": [
+        "water"
+      ],
+      "filepath": "signs/words/water.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_food",
+      "type": "word",
+      "gloss": "FOOD",
+      "english_variants": [
+        "food"
+      ],
+      "filepath": "signs/words/food.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_home",
+      "type": "word",
+      "gloss": "HOME",
+      "english_variants": [
+        "home"
+      ],
+      "filepath": "signs/words/home.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_school",
+      "type": "word",
+      "gloss": "SCHOOL",
+      "english_variants": [
+        "school"
+      ],
+      "filepath": "signs/words/school.mp4",
+      "duration_ms": 700,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_work",
+      "type": "word",
+      "gloss": "WORK",
+      "english_variants": [
+        "work"
+      ],
+      "filepath": "signs/words/work.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_my",
+      "type": "word",
+      "gloss": "MY",
+      "english_variants": [
+        "my",
+        "mine"
+      ],
+      "filepath": "signs/words/my.mp4",
+      "duration_ms": 500,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_name",
+      "type": "word",
+      "gloss": "NAME",
+      "english_variants": [
+        "name"
+      ],
+      "filepath": "signs/words/name.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_i",
+      "type": "word",
+      "gloss": "I",
+      "english_variants": [
+        "i",
+        "me"
+      ],
+      "filepath": "signs/words/i.mp4",
+      "duration_ms": 400,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_book",
+      "type": "word",
+      "gloss": "BOOK",
+      "english_variants": [
+        "book"
+      ],
+      "filepath": "signs/words/book.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_drink",
+      "type": "word",
+      "gloss": "DRINK",
+      "english_variants": [
+        "drink"
+      ],
+      "filepath": "signs/words/drink.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_computer",
+      "type": "word",
+      "gloss": "COMPUTER",
+      "english_variants": [
+        "computer"
+      ],
+      "filepath": "signs/words/computer.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_before",
+      "type": "word",
+      "gloss": "BEFORE",
+      "english_variants": [
+        "before"
+      ],
+      "filepath": "signs/words/before.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_chair",
+      "type": "word",
+      "gloss": "CHAIR",
+      "english_variants": [
+        "chair"
+      ],
+      "filepath": "signs/words/chair.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_go",
+      "type": "word",
+      "gloss": "GO",
+      "english_variants": [
+        "go"
+      ],
+      "filepath": "signs/words/go.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_clothes",
+      "type": "word",
+      "gloss": "CLOTHES",
+      "english_variants": [
+        "clothes"
+      ],
+      "filepath": "signs/words/clothes.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_who",
+      "type": "word",
+      "gloss": "WHO",
+      "english_variants": [
+        "who"
+      ],
+      "filepath": "signs/words/who.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_candy",
+      "type": "word",
+      "gloss": "CANDY",
+      "english_variants": [
+        "candy"
+      ],
+      "filepath": "signs/words/candy.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_cousin",
+      "type": "word",
+      "gloss": "COUSIN",
+      "english_variants": [
+        "cousin"
+      ],
+      "filepath": "signs/words/cousin.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_deaf",
+      "type": "word",
+      "gloss": "DEAF",
+      "english_variants": [
+        "deaf"
+      ],
+      "filepath": "signs/words/deaf.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_fine",
+      "type": "word",
+      "gloss": "FINE",
+      "english_variants": [
+        "fine"
+      ],
+      "filepath": "signs/words/fine.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_thin",
+      "type": "word",
+      "gloss": "THIN",
+      "english_variants": [
+        "thin"
+      ],
+      "filepath": "signs/words/thin.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_walk",
+      "type": "word",
+      "gloss": "WALK",
+      "english_variants": [
+        "walk"
+      ],
+      "filepath": "signs/words/walk.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_year",
+      "type": "word",
+      "gloss": "YEAR",
+      "english_variants": [
+        "year"
+      ],
+      "filepath": "signs/words/year.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_all",
+      "type": "word",
+      "gloss": "ALL",
+      "english_variants": [
+        "all"
+      ],
+      "filepath": "signs/words/all.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_black",
+      "type": "word",
+      "gloss": "BLACK",
+      "english_variants": [
+        "black"
+      ],
+      "filepath": "signs/words/black.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_cool",
+      "type": "word",
+      "gloss": "COOL",
+      "english_variants": [
+        "cool"
+      ],
+      "filepath": "signs/words/cool.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_finish",
+      "type": "word",
+      "gloss": "FINISH",
+      "english_variants": [
+        "finish"
+      ],
+      "filepath": "signs/words/finish.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_hot",
+      "type": "word",
+      "gloss": "HOT",
+      "english_variants": [
+        "hot"
+      ],
+      "filepath": "signs/words/hot.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_like",
+      "type": "word",
+      "gloss": "LIKE",
+      "english_variants": [
+        "like"
+      ],
+      "filepath": "signs/words/like.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_many",
+      "type": "word",
+      "gloss": "MANY",
+      "english_variants": [
+        "many"
+      ],
+      "filepath": "signs/words/many.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_mother",
+      "type": "word",
+      "gloss": "MOTHER",
+      "english_variants": [
+        "mother"
+      ],
+      "filepath": "signs/words/mother.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_now",
+      "type": "word",
+      "gloss": "NOW",
+      "english_variants": [
+        "now"
+      ],
+      "filepath": "signs/words/now.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_orange",
+      "type": "word",
+      "gloss": "ORANGE",
+      "english_variants": [
+        "orange"
+      ],
+      "filepath": "signs/words/orange.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_table",
+      "type": "word",
+      "gloss": "TABLE",
+      "english_variants": [
+        "table"
+      ],
+      "filepath": "signs/words/table.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_thanksgiving",
+      "type": "word",
+      "gloss": "THANKSGIVING",
+      "english_variants": [
+        "thanksgiving"
+      ],
+      "filepath": "signs/words/thanksgiving.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_what",
+      "type": "word",
+      "gloss": "WHAT",
+      "english_variants": [
+        "what"
+      ],
+      "filepath": "signs/words/what.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_woman",
+      "type": "word",
+      "gloss": "WOMAN",
+      "english_variants": [
+        "woman"
+      ],
+      "filepath": "signs/words/woman.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_bed",
+      "type": "word",
+      "gloss": "BED",
+      "english_variants": [
+        "bed"
+      ],
+      "filepath": "signs/words/bed.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_blue",
+      "type": "word",
+      "gloss": "BLUE",
+      "english_variants": [
+        "blue"
+      ],
+      "filepath": "signs/words/blue.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_bowling",
+      "type": "word",
+      "gloss": "BOWLING",
+      "english_variants": [
+        "bowling"
+      ],
+      "filepath": "signs/words/bowling.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_can",
+      "type": "word",
+      "gloss": "CAN",
+      "english_variants": [
+        "can"
+      ],
+      "filepath": "signs/words/can.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_dog",
+      "type": "word",
+      "gloss": "DOG",
+      "english_variants": [
+        "dog"
+      ],
+      "filepath": "signs/words/dog.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_fish",
+      "type": "word",
+      "gloss": "FISH",
+      "english_variants": [
+        "fish"
+      ],
+      "filepath": "signs/words/fish.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_graduate",
+      "type": "word",
+      "gloss": "GRADUATE",
+      "english_variants": [
+        "graduate"
+      ],
+      "filepath": "signs/words/graduate.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_hat",
+      "type": "word",
+      "gloss": "HAT",
+      "english_variants": [
+        "hat"
+      ],
+      "filepath": "signs/words/hat.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_hearing",
+      "type": "word",
+      "gloss": "HEARING",
+      "english_variants": [
+        "hearing"
+      ],
+      "filepath": "signs/words/hearing.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_kiss",
+      "type": "word",
+      "gloss": "KISS",
+      "english_variants": [
+        "kiss"
+      ],
+      "filepath": "signs/words/kiss.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_language",
+      "type": "word",
+      "gloss": "LANGUAGE",
+      "english_variants": [
+        "language"
+      ],
+      "filepath": "signs/words/language.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_later",
+      "type": "word",
+      "gloss": "LATER",
+      "english_variants": [
+        "later"
+      ],
+      "filepath": "signs/words/later.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_man",
+      "type": "word",
+      "gloss": "MAN",
+      "english_variants": [
+        "man"
+      ],
+      "filepath": "signs/words/man.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_shirt",
+      "type": "word",
+      "gloss": "SHIRT",
+      "english_variants": [
+        "shirt"
+      ],
+      "filepath": "signs/words/shirt.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_study",
+      "type": "word",
+      "gloss": "STUDY",
+      "english_variants": [
+        "study"
+      ],
+      "filepath": "signs/words/study.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_tall",
+      "type": "word",
+      "gloss": "TALL",
+      "english_variants": [
+        "tall"
+      ],
+      "filepath": "signs/words/tall.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_white",
+      "type": "word",
+      "gloss": "WHITE",
+      "english_variants": [
+        "white"
+      ],
+      "filepath": "signs/words/white.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_wrong",
+      "type": "word",
+      "gloss": "WRONG",
+      "english_variants": [
+        "wrong"
+      ],
+      "filepath": "signs/words/wrong.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_accident",
+      "type": "word",
+      "gloss": "ACCIDENT",
+      "english_variants": [
+        "accident"
+      ],
+      "filepath": "signs/words/accident.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_apple",
+      "type": "word",
+      "gloss": "APPLE",
+      "english_variants": [
+        "apple"
+      ],
+      "filepath": "signs/words/apple.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_bird",
+      "type": "word",
+      "gloss": "BIRD",
+      "english_variants": [
+        "bird"
+      ],
+      "filepath": "signs/words/bird.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_change",
+      "type": "word",
+      "gloss": "CHANGE",
+      "english_variants": [
+        "change"
+      ],
+      "filepath": "signs/words/change.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_color",
+      "type": "word",
+      "gloss": "COLOR",
+      "english_variants": [
+        "color"
+      ],
+      "filepath": "signs/words/color.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_corn",
+      "type": "word",
+      "gloss": "CORN",
+      "english_variants": [
+        "corn"
+      ],
+      "filepath": "signs/words/corn.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_cow",
+      "type": "word",
+      "gloss": "COW",
+      "english_variants": [
+        "cow"
+      ],
+      "filepath": "signs/words/cow.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_dance",
+      "type": "word",
+      "gloss": "DANCE",
+      "english_variants": [
+        "dance"
+      ],
+      "filepath": "signs/words/dance.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_dark",
+      "type": "word",
+      "gloss": "DARK",
+      "english_variants": [
+        "dark"
+      ],
+      "filepath": "signs/words/dark.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_doctor",
+      "type": "word",
+      "gloss": "DOCTOR",
+      "english_variants": [
+        "doctor"
+      ],
+      "filepath": "signs/words/doctor.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_eat",
+      "type": "word",
+      "gloss": "EAT",
+      "english_variants": [
+        "eat"
+      ],
+      "filepath": "signs/words/eat.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_enjoy",
+      "type": "word",
+      "gloss": "ENJOY",
+      "english_variants": [
+        "enjoy"
+      ],
+      "filepath": "signs/words/enjoy.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_forget",
+      "type": "word",
+      "gloss": "FORGET",
+      "english_variants": [
+        "forget"
+      ],
+      "filepath": "signs/words/forget.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_give",
+      "type": "word",
+      "gloss": "GIVE",
+      "english_variants": [
+        "give"
+      ],
+      "filepath": "signs/words/give.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_last",
+      "type": "word",
+      "gloss": "LAST",
+      "english_variants": [
+        "last"
+      ],
+      "filepath": "signs/words/last.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_meet",
+      "type": "word",
+      "gloss": "MEET",
+      "english_variants": [
+        "meet"
+      ],
+      "filepath": "signs/words/meet.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_pink",
+      "type": "word",
+      "gloss": "PINK",
+      "english_variants": [
+        "pink"
+      ],
+      "filepath": "signs/words/pink.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_pizza",
+      "type": "word",
+      "gloss": "PIZZA",
+      "english_variants": [
+        "pizza"
+      ],
+      "filepath": "signs/words/pizza.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_play",
+      "type": "word",
+      "gloss": "PLAY",
+      "english_variants": [
+        "play"
+      ],
+      "filepath": "signs/words/play.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_secretary",
+      "type": "word",
+      "gloss": "SECRETARY",
+      "english_variants": [
+        "secretary"
+      ],
+      "filepath": "signs/words/secretary.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_short",
+      "type": "word",
+      "gloss": "SHORT",
+      "english_variants": [
+        "short"
+      ],
+      "filepath": "signs/words/short.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_time",
+      "type": "word",
+      "gloss": "TIME",
+      "english_variants": [
+        "time"
+      ],
+      "filepath": "signs/words/time.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_want",
+      "type": "word",
+      "gloss": "WANT",
+      "english_variants": [
+        "want"
+      ],
+      "filepath": "signs/words/want.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_africa",
+      "type": "word",
+      "gloss": "AFRICA",
+      "english_variants": [
+        "africa"
+      ],
+      "filepath": "signs/words/africa.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_basketball",
+      "type": "word",
+      "gloss": "BASKETBALL",
+      "english_variants": [
+        "basketball"
+      ],
+      "filepath": "signs/words/basketball.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_birthday",
+      "type": "word",
+      "gloss": "BIRTHDAY",
+      "english_variants": [
+        "birthday"
+      ],
+      "filepath": "signs/words/birthday.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_brown",
+      "type": "word",
+      "gloss": "BROWN",
+      "english_variants": [
+        "brown"
+      ],
+      "filepath": "signs/words/brown.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_but",
+      "type": "word",
+      "gloss": "BUT",
+      "english_variants": [
+        "but"
+      ],
+      "filepath": "signs/words/but.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_cheat",
+      "type": "word",
+      "gloss": "CHEAT",
+      "english_variants": [
+        "cheat"
+      ],
+      "filepath": "signs/words/cheat.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_city",
+      "type": "word",
+      "gloss": "CITY",
+      "english_variants": [
+        "city"
+      ],
+      "filepath": "signs/words/city.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_cook",
+      "type": "word",
+      "gloss": "COOK",
+      "english_variants": [
+        "cook"
+      ],
+      "filepath": "signs/words/cook.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_decide",
+      "type": "word",
+      "gloss": "DECIDE",
+      "english_variants": [
+        "decide"
+      ],
+      "filepath": "signs/words/decide.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_full",
+      "type": "word",
+      "gloss": "FULL",
+      "english_variants": [
+        "full"
+      ],
+      "filepath": "signs/words/full.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_how",
+      "type": "word",
+      "gloss": "HOW",
+      "english_variants": [
+        "how"
+      ],
+      "filepath": "signs/words/how.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_jacket",
+      "type": "word",
+      "gloss": "JACKET",
+      "english_variants": [
+        "jacket"
+      ],
+      "filepath": "signs/words/jacket.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_letter",
+      "type": "word",
+      "gloss": "LETTER",
+      "english_variants": [
+        "letter"
+      ],
+      "filepath": "signs/words/letter.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_medicine",
+      "type": "word",
+      "gloss": "MEDICINE",
+      "english_variants": [
+        "medicine"
+      ],
+      "filepath": "signs/words/medicine.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_need",
+      "type": "word",
+      "gloss": "NEED",
+      "english_variants": [
+        "need"
+      ],
+      "filepath": "signs/words/need.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_paint",
+      "type": "word",
+      "gloss": "PAINT",
+      "english_variants": [
+        "paint"
+      ],
+      "filepath": "signs/words/paint.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_paper",
+      "type": "word",
+      "gloss": "PAPER",
+      "english_variants": [
+        "paper"
+      ],
+      "filepath": "signs/words/paper.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_pull",
+      "type": "word",
+      "gloss": "PULL",
+      "english_variants": [
+        "pull"
+      ],
+      "filepath": "signs/words/pull.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_purple",
+      "type": "word",
+      "gloss": "PURPLE",
+      "english_variants": [
+        "purple"
+      ],
+      "filepath": "signs/words/purple.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_right",
+      "type": "word",
+      "gloss": "RIGHT",
+      "english_variants": [
+        "right"
+      ],
+      "filepath": "signs/words/right.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_same",
+      "type": "word",
+      "gloss": "SAME",
+      "english_variants": [
+        "same"
+      ],
+      "filepath": "signs/words/same.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_son",
+      "type": "word",
+      "gloss": "SON",
+      "english_variants": [
+        "son"
+      ],
+      "filepath": "signs/words/son.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_tell",
+      "type": "word",
+      "gloss": "TELL",
+      "english_variants": [
+        "tell"
+      ],
+      "filepath": "signs/words/tell.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_thursday",
+      "type": "word",
+      "gloss": "THURSDAY",
+      "english_variants": [
+        "thursday"
+      ],
+      "filepath": "signs/words/thursday.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_visit",
+      "type": "word",
+      "gloss": "VISIT",
+      "english_variants": [
+        "visit"
+      ],
+      "filepath": "signs/words/visit.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_wait",
+      "type": "word",
+      "gloss": "WAIT",
+      "english_variants": [
+        "wait"
+      ],
+      "filepath": "signs/words/wait.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_wife",
+      "type": "word",
+      "gloss": "WIFE",
+      "english_variants": [
+        "wife"
+      ],
+      "filepath": "signs/words/wife.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_yellow",
+      "type": "word",
+      "gloss": "YELLOW",
+      "english_variants": [
+        "yellow"
+      ],
+      "filepath": "signs/words/yellow.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_backpack",
+      "type": "word",
+      "gloss": "BACKPACK",
+      "english_variants": [
+        "backpack"
+      ],
+      "filepath": "signs/words/backpack.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    },
+    {
+      "id": "word_bar",
+      "type": "word",
+      "gloss": "BAR",
+      "english_variants": [
+        "bar"
+      ],
+      "filepath": "signs/words/bar.mp4",
+      "duration_ms": 600,
+      "neutral_start": false,
+      "neutral_end": false,
+      "status": "recorded",
+      "verified_by": "",
+      "notes": "WLASL placeholder -- pending re-record per SIGNBRIDGE_CONTEXT.md #2"
+    }
   ]
 }

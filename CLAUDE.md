@@ -31,6 +31,7 @@ npm test                  # vitest run (single pass)
 npx vitest                 # watch mode
 npx vitest run src/utils/__tests__/resolver.test.js   # single file
 npm run generate:banks    # regenerates src/data/letters.json and numbers.json
+npm run ingest:wlasl -- --dataset <path>   # bootstrap words.json from WLASL-processed (see README)
 ```
 
 There is no lint script or vitest config file (Vitest reads `vite.config.js`).
@@ -139,6 +140,10 @@ Don't try to "fix" these without raising it first — they're documented limitat
 - Fingerspelling should trigger only for proper nouns, acronyms, or words with no real
   ASL sign — not simply "missing from the bank right now". Every fingerspell fallback is
   logged to the needs-recording backlog rather than silently accepted as correct.
+- Entries with `notes` starting `"WLASL placeholder"` (added by `scripts/ingest-wlasl.js`)
+  are provisional bootstrap clips, not self-recorded footage — `neutral_start`/
+  `neutral_end` are `false` on these by convention. Treat them as still needing a
+  re-record, not as done; see README "Bootstrapping with WLASL".
 - Non-manual markers, classifiers/spatial grammar, and full text-to-ASL-gloss machine
   translation are explicitly out of scope (`SIGNBRIDGE_CONTEXT.md` #8).
 
